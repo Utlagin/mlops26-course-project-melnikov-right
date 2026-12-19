@@ -1,4 +1,4 @@
-import os
+﻿import os
 import pickle
 from contextlib import asynccontextmanager
 from pathlib import Path
@@ -9,8 +9,6 @@ import pandas as pd
 from fastapi import FastAPI
 from pydantic import BaseModel
 
-MODEL_PATH = Path(os.environ.get("MODEL_DIR", "/models")) / "model.pkl"
-
 FEATURES = ["latitude", "longitude", "accommodates", "bathrooms",
             "bedrooms", "beds", "minimum_nights",
             "neighbourhood_cleansed", "property_type", "room_type"]
@@ -18,10 +16,14 @@ FEATURES = ["latitude", "longitude", "accommodates", "bathrooms",
 state = {}
 
 
+def get_model_path():
+    return Path(os.environ.get("MODEL_DIR", "/models")) / "model.pkl"
+
+
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     # Готовый Pipeline загружается один раз при старте, обучения здесь нет
-    with open(MODEL_PATH, "rb") as f:
+    with open(get_model_path(), "rb") as f:
         state["pipeline"] = pickle.load(f)
     yield
 
