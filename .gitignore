@@ -5,3 +5,6 @@ data/
 __pycache__/
 *.pkl
 .venv/
+mlruns/
+mlflow.db
+mlartifacts/
